@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    max-width: 420px;
+    width: 100%;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.hint {
+    text-align: center;
+    color: #888;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+#canvas {
+    display: block;
+    margin: 0 auto;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #eee;
+    color: #555;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ddd;
+}
+
+button.primary {
+    background: #667eea;
+    color: #fff;
+}
+
+button.primary:hover {
+    background: #5568d3;
+}
+
+/* 三狀態: result / show / error */
+.result {
+    background: #f8f8fb;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    min-height: 60px;
+    color: #888;
+    transition: 0.3s;
+}
+
+.result.show {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: #2e7d32;
+}
+
+.result.error {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    color: #c62828;
+}
+
+.big-digit {
+    font-size: 64px;
+    font-weight: 700;
+    color: #2e7d32;
+    line-height: 1;
+    animation: pop 0.4s;
+}
+
+@keyframes pop {
+    0%   { transform: scale(0.6); opacity: 0; }
+    60%  { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.confidence {
+    margin: 6px 0 12px 0;
+    font-size: 14px;
+}
+
+.top3 {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.top3 span {
+    background: #fff;
+    border: 1px solid #c8e6c9;
+    border-radius: 16px;
+    padding: 4px 10px;
+    font-size: 13px;
+    color: #2e7d32;
+}
+
+.top3 span:first-child {
+    background: #43a047;
+    color: #fff;
+    border-color: #43a047;
+    font-weight: bold;
+}
